@@ -1,0 +1,15 @@
+# 隔离开发工作区不参与版本控制。
+/.worktrees/
+/.superpowers/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+data/*.db
+.env
+!.env.example
+/data/
+/runtime/
+/runtime/rag/source_documents/
+/data-backup/

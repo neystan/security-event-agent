@@ -1,0 +1,15 @@
+{
+  "evidence_id": "MITRE-ATTACK-CATALOG",
+  "source_id": "MITRE-ATTACK-STIX-v19.1",
+  "source_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+  "locator": "Enterprise ATT&CK STIX v19.1 中 external_references.external_id 为 T1110.003、T1110.004、T1078、T1190、T1059、T1059.001、T1059.003、T1218、T1105、T1489、T1496、T1027、T1071.004、T1568、T1568.002、T1021、T1046 的 attack-pattern 记录。",
+  "human_summary": "资料整理摘要：MITRE ATT&CK 定义这些技术的攻击行为。模拟日志只能提供候选证据，不能单独证明攻击已成功；风险、授权背景和响应均须结合事件事实由模型或人工研判。",
+  "linked_card_ids": [
+    "AUTH-002", "AUTH-003", "AUTH-004", "AUTH-005", "AUTH-006", "AUTH-007", "AUTH-008",
+    "WEB-001", "WEB-002", "WEB-003", "WEB-004", "WEB-005", "WEB-006", "WEB-007", "WEB-008",
+    "END-001", "END-002", "END-003", "END-004", "END-005", "END-006", "END-007", "END-008",
+    "NET-001", "NET-002", "NET-003", "NET-004", "NET-005", "NET-006"
+  ],
+  "reviewed_at": "2026-07-24",
+  "reviewer": "项目维护者"
+}

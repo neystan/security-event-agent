@@ -1,0 +1,15 @@
+.监听页面 { margin-top: 28px; }
+.返回事件中心 { display: inline-flex; align-items: center; min-height: 38px; padding: 7px 12px; text-decoration: none; }
+.监听概览 { display: grid; grid-template-columns: repeat(5, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
+.监听统计卡片, .日志源卡片, .原始日志卡片 { padding: 14px; border: 1px solid var(--边框); border-radius: 7px; background: rgba(14, 30, 49, .92); }
+.监听统计卡片 strong, .日志源卡片 strong { display: block; color: #b6d9ff; font-size: 1.1rem; }
+.监听统计卡片 span, .日志源卡片 small, .原始日志卡片 small { display: block; margin-top: 7px; color: var(--次要文字); overflow-wrap: anywhere; }
+.日志源列表, .原始日志列表 { display: grid; gap: 10px; }
+.原始日志标题 { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.原始日志标题 h2 { margin-bottom: 4px; }
+.原始日志标题 .次按钮 { min-height: 38px; padding: 7px 12px; }
+.原始日志卡片 pre { margin: 12px 0; padding: 10px; overflow-x: auto; border-radius: 5px; background: var(--底色); color: var(--文字); white-space: pre-wrap; word-break: break-word; }
+.原始日志卡片 dl { display: grid; grid-template-columns: 104px 1fr; gap: 7px 12px; margin: 0; }
+.原始日志卡片 dt { color: var(--次要文字); }
+.原始日志卡片 dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .监听概览 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .原始日志标题 { align-items: stretch; flex-direction: column; } }

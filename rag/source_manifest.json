@@ -1,0 +1,48 @@
+{
+  "sources": [
+    {
+      "source_id": "MITRE-ATTACK-STIX-v19.1",
+      "organization": "MITRE",
+      "title": "Enterprise ATT&CK STIX 2.1 Collection",
+      "version": "19.1",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/v19.1/enterprise-attack/enterprise-attack.json",
+      "license": "MITRE ATT&CK Terms of Use",
+      "file_name": "mitre-attack-stix-v19.1.json",
+      "sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+      "recorded_at": "2026-07-23"
+    },
+    {
+      "source_id": "NIST-SP-800-61r3",
+      "organization": "National Institute of Standards and Technology",
+      "title": "Computer Security Incident Handling Recommendations and Considerations for Cybersecurity Risk Management",
+      "version": "SP 800-61r3",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "license": "NIST Public Access",
+      "file_name": "nist-sp-800-61r3.pdf",
+      "sha256": "e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d",
+      "recorded_at": "2026-07-23"
+    },
+    {
+      "source_id": "CISA-IR-PLAYBOOKS",
+      "organization": "Cybersecurity and Infrastructure Security Agency",
+      "title": "Cybersecurity Incident and Vulnerability Response Playbooks",
+      "version": "508C",
+      "url": "https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Incident_Vulnerability_Response_Playbooks_508C.pdf",
+      "license": "TLP:CLEAR / U.S. Government work",
+      "file_name": "cisa-incident-vulnerability-response-playbooks.pdf",
+      "sha256": "ba8ab05388a8a81ec2bafce79dd377d9d7454ef00aef4dcbe2f3de20d46c25cb",
+      "recorded_at": "2026-07-23"
+    },
+    {
+      "source_id": "FIRST-CVSS-v4.0",
+      "organization": "FIRST.Org",
+      "title": "Common Vulnerability Scoring System version 4.0 Specification Document",
+      "version": "4.0 / 1.2",
+      "url": "https://www.first.org/cvss/v4-0/cvss-v40-specification.pdf",
+      "license": "FIRST CVSS Terms of Use",
+      "file_name": "first-cvss-v4.0-specification.pdf",
+      "sha256": "77afde9ea09f8a5ce2ba59733082964e777cab77dd786fb5e4e258aefa0dbc40",
+      "recorded_at": "2026-07-23"
+    }
+  ]
+}

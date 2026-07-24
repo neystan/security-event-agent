@@ -1,0 +1,113 @@
+x-application-image: &application-image
+  build:
+    context: .
+  image: security-event-agent:local
+
+x-application-volumes: &application-volumes
+  - security-agent-data:/app/data
+  - ./runtime:/app/runtime
+  - security-agent-rag:/app/runtime/rag
+  - security-agent-model-cache:/root/.cache/huggingface:ro
+
+x-runtime-volume: &runtime-volume
+  - ./runtime:/app/runtime
+
+services:
+  web:
+    <<: *application-image
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SECURITY_AGENT_RUN_MODE: production
+    ports:
+      - "127.0.0.1:${SECURITY_AGENT_WEB_PORT:-8000}:8000"
+    volumes: *application-volumes
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    depends_on:
+      rag-init:
+        condition: service_completed_successfully
+
+  listener:
+    <<: *application-image
+    command: ["sh", "-c", "sleep 20 && exec python -m app.ingestion.listener"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SECURITY_AGENT_RUN_MODE: production
+    volumes: *application-volumes
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: on-failure:3
+
+  toolbox:
+    <<: *application-image
+    profiles: ["toolbox"]
+    command: ["python", "-c", "print('请通过 docker compose run --rm toolbox python -m scripts.<脚本名> 运行模拟脚本')"]
+    volumes: *runtime-volume
+
+  rag-init:
+    <<: *application-image
+    command: ["python", "-m", "scripts.build_rag_index", "--report", "/app/runtime/rag/build-report.json"]
+    volumes:
+      - security-agent-rag:/app/runtime/rag
+      - security-agent-model-cache:/root/.cache/huggingface
+
+  rag-builder:
+    <<: *application-image
+    profiles: ["rag"]
+    command: ["python", "-m", "scripts.build_rag_index", "--report", "/app/runtime/rag/build-report.json"]
+    volumes:
+      - security-agent-rag:/app/runtime/rag
+      - security-agent-model-cache:/root/.cache/huggingface
+
+  data-migrator:
+    <<: *application-image
+    profiles: ["migration"]
+    command:
+      [
+        "sh",
+        "-c",
+        "if [ -f /app/data/events.db ]; then echo '数据卷已有 events.db，跳过迁移。'; elif [ -f /host-data/events.db ]; then cp -a /host-data/. /app/data/ && echo '已将项目 data/ 迁移到 Docker 数据卷。'; else echo '项目 data/ 中没有 events.db；首次启动 web 时会创建演示数据。'; fi",
+      ]
+    volumes:
+      - security-agent-data:/app/data
+      - ./data:/host-data:ro
+
+  data-backup:
+    <<: *application-image
+    profiles: ["backup"]
+    command:
+      [
+        "sh",
+        "-c",
+        "rm -rf /backup/* && cp -a /app/data/. /backup/ && echo '已导出 Docker 数据卷到项目 data-backup/。'",
+      ]
+    volumes:
+      - security-agent-data:/app/data:ro
+      - ./data-backup:/backup
+
+  data-restorer:
+    <<: *application-image
+    profiles: ["restore"]
+    command:
+      [
+        "sh",
+        "-c",
+        "if [ ! -f /backup/events.db ]; then echo 'data-backup/ 中没有 events.db，取消恢复。' >&2; exit 1; fi; rm -rf /app/data/* && cp -a /backup/. /app/data/ && echo '已从项目 data-backup/ 覆盖恢复 Docker 数据卷。'",
+      ]
+    volumes:
+      - security-agent-data:/app/data
+      - ./data-backup:/backup:ro
+
+volumes:
+  security-agent-data:
+  security-agent-rag:
+  security-agent-model-cache:

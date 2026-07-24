@@ -1,0 +1,179 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安全事件研判与响应助手</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260724-0300">
+</head>
+<body>
+  <main class="应用框架">
+    <header class="顶部栏">
+      <div>
+        <p class="眉题">本地安全事件研判</p>
+        <h1>安全事件研判与响应助手</h1>
+      </div>
+      <div class="模式控制">
+        <label for="研判模式">研判模式</label>
+        <select id="研判模式" aria-label="研判模式">
+          <option value="演示模式" selected>演示模式（本地规则）</option>
+          <option value="智能模式">智能模式（兼容模型）</option>
+        </select>
+        <span id="模式标识" class="模式标识">实际模式待确认</span>
+      </div>
+      <div class="当前操作人控制">
+        <label for="当前操作人选择">当前操作人</label>
+        <select id="当前操作人选择" aria-label="当前操作人">
+          <option value="值班分析员" selected>值班分析员</option>
+          <option value="漏洞处理员">漏洞处理员</option>
+          <option value="系统管理员">系统管理员</option>
+          <option value="临时昵称">临时昵称</option>
+        </select>
+        <input id="临时昵称输入" type="text" maxlength="30" placeholder="输入临时昵称" hidden>
+        <a class="文字按钮" href="/monitoring">监听状态</a>
+      </div>
+    </header>
+    <div class="报告浮层">
+      <div class="报告控制">
+        <label for="报告状态选择">报告范围</label>
+        <select id="报告状态选择" aria-label="报告范围">
+          <option value="待处理">待处理</option>
+          <option value="已处理">已处理</option>
+          <option value="全部">全部</option>
+        </select>
+        <button id="生成汇总报告按钮" class="次按钮 报告生成按钮" type="button">生成汇总报告</button>
+      </div>
+    </div>
+    <section class="工作区域">
+      <aside class="事件侧栏" aria-label="事件列表">
+        <div class="侧栏标题">
+          <h2>事件中心</h2>
+          <div class="事件操作组" aria-label="事件操作">
+            <button id="上传触发器" class="文字按钮 事件操作按钮" type="button" aria-label="上传 JSON"><span class="操作图标" aria-hidden="true">↑</span><span class="操作文字">上传 JSON</span></button>
+            <button id="模板按钮" class="文字按钮 事件操作按钮" type="button" aria-label="查看模板"><span class="操作图标" aria-hidden="true">▤</span><span class="操作文字">查看模板</span></button>
+            <button id="清除事件按钮" class="文字按钮 事件操作按钮" type="button" aria-label="清除事件"><span class="操作图标" aria-hidden="true">×</span><span class="操作文字">清除事件</span></button>
+          </div>
+          <input id="JSON文件" type="file" accept="application/json,.json" hidden>
+        </div>
+        <div id="JSON模板区域" class="JSON模板区域" style="display:none">
+          <div class="模板标题">
+            <span>JSON 事件模板</span>
+            <button id="关闭模板" class="文字按钮" type="button">关闭</button>
+          </div>
+          <pre id="JSON模板内容" class="JSON模板内容">{
+  "事件ID": "my-event-001",
+  "事件类型": "异常登录",
+  "事件描述": "账号 alice 在非常用来源登录。",
+  "风险等级": "高",
+  "证据": [
+    "主机：web-01",
+    "来源IP：203.0.113.8",
+    "账号：alice"
+  ],
+  "发生时间": "2026-07-20T10:00:00+08:00",
+  "来源": "SIEM"
+}</pre>
+          <button id="复制模板" class="主按钮" type="button" style="width:100%;margin-top:8px;min-height:36px;font-size:.88rem">复制到剪贴板</button>
+        </div>
+        <div class="事件标签">
+          <select id="状态选择器" class="事件选择器" aria-label="事件状态筛选">
+            <option value="待处理" selected>待处理</option>
+            <option value="已处理">已处理</option>
+          </select>
+          <label class="我负责筛选"><input id="我负责筛选" type="checkbox"> 只看我负责</label>
+        </div>
+        <div id="事件列表" class="事件列表"></div>
+      </aside>
+      <section class="详情区域" aria-live="polite">
+        <section id="汇总报告预览" class="汇总报告预览" hidden>
+          <div class="报告预览标题">
+            <div>
+              <p class="眉题">本地批量报告</p>
+              <h2>异常事件汇总报告</h2>
+            </div>
+            <button id="下载Markdown按钮" class="主按钮 报告下载按钮" type="button">下载 Markdown</button>
+          </div>
+          <p id="报告范围" class="报告元信息"></p>
+          <p id="报告生成时间" class="报告元信息"></p>
+          <h3>风险概览</h3>
+          <dl id="风险概览" class="风险概览网格"></dl>
+          <h3>事件明细</h3>
+          <div id="报告事件明细" class="报告事件明细"></div>
+        </section>
+        <p id="报告错误提示" class="操作提示" hidden></p>
+        <div class="详情标题">
+          <div>
+            <p class="眉题">当前任务</p>
+            <h2 id="事件标题">正在载入模拟事件</h2>
+          </div>
+          <span id="状态标识" class="状态标识">待分析</span>
+        </div>
+        <article class="信息区块">
+          <h3>事件概览</h3>
+          <dl id="事件概览" class="概览列表"></dl>
+        </article>
+        <article class="信息区块">
+          <h3>智能研判</h3>
+          <p id="研判结论" class="正文内容">正在从本地 JSON 接口读取研判结果。</p>
+        </article>
+        <article class="信息区块">
+          <h3>关键证据</h3>
+          <ul id="证据列表" class="证据列表"></ul>
+        </article>
+        <article class="信息区块">
+          <h3>建议处置</h3>
+          <ul id="建议列表" class="建议列表"></ul>
+          <div class="审批区">
+            <button id="模拟处置按钮" class="主按钮" type="button">批准模拟处置</button>
+            <button id="人工复核按钮" class="次按钮" type="button">人工复核</button>
+          </div>
+          <div id="重新智能研判区" class="审批区" hidden>
+            <button id="重新智能研判按钮" class="主按钮" type="button">重新智能研判</button>
+          </div>
+          <p id="操作提示" class="操作提示">所有操作只写入本地演示数据，不会执行真实处置。</p>
+        </article>
+        <article class="信息区块 RAG依据区块">
+          <h3>RAG 研判依据</h3>
+          <p id="RAG依据说明" class="正文内容">暂无 RAG 研判依据</p>
+          <h4>风险变化依据</h4>
+          <ul id="风险变化依据" class="证据列表"></ul>
+          <h4>匹配攻击卡</h4>
+          <div id="RAG攻击卡依据" class="RAG攻击卡列表"></div>
+        </article>
+        <article class="信息区块">
+          <h3>审批记录</h3>
+          <ul id="审批记录" class="审批记录">
+            <li>暂无审批记录。</li>
+          </ul>
+        </article>
+        <article class="信息区块">
+          <h3>协作信息</h3>
+          <dl id="协作概要" class="概览列表"></dl>
+          <div id="改派区" class="协作操作">
+            <label class="表单标签" for="负责人选择">改派负责人</label>
+            <select id="负责人选择" class="协作输入">
+              <option value="值班分析员">值班分析员</option>
+              <option value="漏洞处理员">漏洞处理员</option>
+              <option value="系统管理员">系统管理员</option>
+            </select>
+            <button id="改派按钮" class="次按钮" type="button">确认改派</button>
+          </div>
+          <div class="协作操作">
+            <label class="表单标签" for="备注输入">跟进备注</label>
+            <textarea id="备注输入" class="协作输入" rows="2" placeholder="任何操作人均可追加备注"></textarea>
+            <button id="备注按钮" class="次按钮" type="button">追加备注</button>
+          </div>
+          <div id="处置结果编辑区" class="协作操作" hidden>
+            <p class="表单标签">修改处置结果</p>
+            <button id="修改为模拟处置按钮" class="次按钮" type="button">修改为模拟处置</button>
+            <button id="修改为人工复核按钮" class="次按钮" type="button">修改为人工复核</button>
+          </div>
+          <h4>协作时间线</h4>
+          <ul id="协作记录" class="审批记录"><li>暂无协作记录。</li></ul>
+        </article>
+      </section>
+    </section>
+  </main>
+  <script src="/static/app.js?v=20260724-2200"></script>
+</body>
+</html>

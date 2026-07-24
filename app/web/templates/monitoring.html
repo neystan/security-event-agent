@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地监听状态｜安全事件研判与响应助手</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/monitoring.css">
+</head>
+<body>
+  <main class="应用框架 监听页面">
+    <header class="顶部栏">
+      <div>
+        <p class="眉题">仅处理本地模拟日志</p>
+        <h1>监听状态与原始日志</h1>
+      </div>
+      <a class="次按钮 返回事件中心" href="/">返回事件中心</a>
+    </header>
+    <p id="监听提示" class="操作提示">正在读取本地监听器状态…</p>
+    <section id="监听状态" class="监听概览" aria-live="polite"></section>
+    <section class="信息区块">
+      <h2>日志源游标</h2>
+      <div id="日志源列表" class="日志源列表"></div>
+    </section>
+    <section class="信息区块">
+      <div class="原始日志标题">
+        <div>
+          <h2>原始日志</h2>
+          <p id="日志分页信息" class="眉题"></p>
+        </div>
+        <div>
+          <button id="清除监听事件按钮" class="次按钮" type="button">清除监听历史</button>
+          <button id="加载更多日志" class="次按钮" type="button">加载更多</button>
+        </div>
+      </div>
+      <div id="原始日志列表" class="原始日志列表"></div>
+    </section>
+  </main>
+  <script src="/static/monitoring.js"></script>
+</body>
+</html>

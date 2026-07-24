@@ -1,0 +1,11 @@
+.env
+.venv/
+
+data/
+runtime/
+data-backup/
+__pycache__/
+.pytest_cache/
+
+.git/
+.worktrees/

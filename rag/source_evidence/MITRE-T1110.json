@@ -1,0 +1,12 @@
+{
+  "evidence_id": "MITRE-T1110",
+  "source_id": "MITRE-ATTACK-STIX-v19.1",
+  "source_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+  "locator": "ATT&CK 技术 T1110；STIX 资料中 external_references.external_id=T1110，技术页为 https://attack.mitre.org/techniques/T1110/",
+  "human_summary": "人工审核摘要：该技术描述了攻击者以猜测、撞库或字典等方式反复尝试凭据，以取得账户访问权限。具体风险仍必须结合登录失败次数、账号权限、来源网络和是否已成功登录等事件事实研判。",
+  "linked_card_ids": [
+    "AUTH-001"
+  ],
+  "reviewed_at": "2026-07-23",
+  "reviewer": "项目维护者"
+}
